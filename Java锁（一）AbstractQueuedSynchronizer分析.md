@@ -1,6 +1,5 @@
 在理解J.U.C原理以及锁机制之前，我们来介绍J.U.C框架最核心也是最复杂的一个基础类：java.util.concurrent.locks.AbstractQueuedSynchronizer。
 
-aqs1
 
 上面的继承体系中，AbstractQueuedSynchronizer是CountDownLatch/Semaphore/RenntrantReadWriteLock /Worker/ReentrantLock的基础，因此AbstractQueuedSynchronizer是Lock/Executor实现的前提。公平锁、不公平锁、Condition、CountDownLatch、Semaphore等放到后面的篇幅中说明。AQS采用模板方法模式，为一个抽象类，但是没抽象方法，每个sync子类都需要实现5个受保护的方法。
 
@@ -78,7 +77,7 @@ CLH锁的优点在于其入队和出队操作是快速、无锁的，以及无�
 
 对于于独占锁和共享锁中，入队列和出队列的具体过程，后续会详细讲解，本文先讲解下同步队列中的Node节点的属性和结构。
 
-static final class Node {
+`static final class Node {
     /** 标示节点在共享模式下等待 */
     static final Node SHARED = new Node();
     /** 标示节点在独占模式下等待 */
@@ -128,5 +127,5 @@ static final class Node {
      * 下一个在等待状态（condition）的节点，或者特殊的值 SHARED. 
      */
     Node nextWaiter;
-}
+}`
 AQS 在J.U.C里面是一个非常核心的工具，而且也非常复杂，里面考虑到了非常多的逻辑实现，本文主要介绍了一些理论背景和相关的数据结构，后续会介绍AQS的其他特性和实现。
